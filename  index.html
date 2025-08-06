@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中小企業の独自ドメイン取得代行サービス</title>
+<style>
+  body { font-family: 'Noto Sans JP', sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #333; }
+  header { background: #4E7B35; padding: 15px 20px; position: sticky; top: 0; z-index: 100; }
+  header nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; padding: 0 40px; }
+  header nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  header nav li { margin: 0 10px; }
+  header nav a { color: #fff; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .cta-btn { background: #6BB93F; color: #fff; padding: 10px 20px; border-radius: 25px; font-weight: bold; text-decoration: none; transition: background 0.3s; }
+  .cta-btn:hover { background: #4E7B35; }
+  .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; background: #F3F9F0; padding: 50px 40px; }
+  .hero-text { flex: 1 1 50%; padding-right: 40px; }
+  .hero-text h1 { font-size: 1.8em; color: #4E7B35; }
+  .hero img { max-width: 250px; flex: 1 1 50%; }
+  section { max-width: 1100px; margin: auto; padding: 40px 40px; }
+  h2 { color: #4E7B35; font-size: 1.6em; border-left: 5px solid #6BB93F; padding-left: 10px; }
+  ul { padding-left: 20px; }
+  .grid { display: grid; gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: white; border: 1px solid #ddd; padding: 20px; border-radius: 8px; font-size: 15px; line-height: 1.5; text-align: center; }
+  .card-icon { font-size: 40px; color: #6BB93F; margin-bottom: 10px; display: block; }
+  .faq details { background: #F3F9F0; margin-bottom: 10px; padding: 10px; border-radius: 5px; }
+  footer { background: #4E7B35; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+  
+  /* パスワード保護用スタイル */
+  #passwordOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #F3F9F0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  #passwordForm {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+  }
+  
+  #passwordForm h2 {
+    color: #4E7B35;
+    margin-bottom: 20px;
+  }
+  
+  #passwordInput {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+  }
+  
+  #passwordInput:focus {
+    outline: none;
+    border-color: #6BB93F;
+  }
+  
+  #submitPassword {
+    background: #6BB93F;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  #submitPassword:hover {
+    background: #4E7B35;
+  }
+  
+  .error-message {
+    color: #d32f2f;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  #mainContent {
+    display: none;
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- パスワード保護オーバーレイ -->
+<div id="passwordOverlay">
+  <div id="passwordForm">
+    <h2>🔒 パスワードが必要です</h2>
+    <p>このページにアクセスするにはパスワードを入力してください。</p>
+    <input type="password" id="passwordInput" placeholder="パスワードを入力" autocomplete="off">
+    <br>
+    <button id="submitPassword">アクセス</button>
+    <div id="errorMessage" class="error-message"></div>
+  </div>
+</div>
+
+<!-- メインコンテンツ -->
+<div id="mainContent">
+<header>
+
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>独自ドメインで信頼感とブランド力をアップ</h1>
+    <p>パソコンやネットが苦手でも大丈夫。面倒な手続きはすべて私たちが代行します。</p>
+    <a href="#contact" class="cta-btn">お問い合わせ</a>
+  </div>
+  <img src="domain.png" alt="ドメイン関連のイラスト">
+</section>
+
+<section id="about">
+  <h2>独自ドメインとは？</h2>
+  <p>ドメインは、あなたの会社専用のインターネット住所のようなものです。インターネット上の「あなただけの場所」を作ることで、ホームページやメールアドレスに使えるようになります。<br>
+    「会社名.co.jp」や「会社名.com」のように、会社名が強調されたアドレスを作ることができます。一度取得すれば、会社が続く限り使い続けられる資産になります。</p>
+
+</section>
+
+<section id="merits">
+  <h2>独自ドメインを持つとこんなに安心</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <i class="fas fa-handshake card-icon"></i>
+      <strong>信頼アップ</strong><br>名刺やメールに会社名が入ることでお客様に安心感を与えます。
+    </div>
+    <div class="card">
+      <i class="fas fa-crown card-icon"></i>
+      <strong>ブランド力アップ</strong><br>ホームページとメールを同じ名前にでき、プロらしい印象に。
+    </div>
+    <div class="card">
+      <i class="fas fa-envelope card-icon"></i>
+      <strong>メール管理が楽</strong><br>社員の入退社時も簡単にメールアドレスを管理できます。
+    </div>
+    <div class="card">
+      <i class="fas fa-search card-icon"></i>
+      <strong>見つけてもらいやすい</strong><br>検索結果で目立ちやすくなり、長く使える資産に。
+    </div>
+    <div class="card">
+      <i class="fas fa-user-shield card-icon"></i>
+      <strong>セキュリティ強化</strong><br>自社専用のドメインで迷惑メールやなりすまし被害を防ぎやすくなります。
+    </div>
+    <div class="card">
+      <i class="fas fa-infinity card-icon"></i>
+      <strong>長期運用の安心</strong><br>一度取得すれば長く使い続けられる、会社の資産になります。
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <h2>当社にお任せください</h2>
+  <ul>
+    <li>使えるドメイン名の提案</li>
+    <li>申し込み手続きの代行</li>
+    <li>メールやホームページの初期設定</li>
+    <li>Google WorkspaceやMicrosoft 365との連携設定</li>
+    <li>更新期限の管理と自動更新</li>
+  </ul>
+</section>
+
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+  <details>
+    <summary>どのドメインを選べばよいかわかりません</summary>
+    <p>業種や希望をお聞きして、いくつかの候補をご提案します。<br>日本の会社なら「.co.jp」がおすすめです。信頼感が高く、取引先にも安心感を与えます。</p>
+  </details>
+  <details>
+    <summary>メール環境の切り替えは難しくないですか</summary>
+    <p>すべて代行しますのでご安心ください。</p>
+  </details>
+  <details>
+    <summary>更新を忘れて失効しないか心配です</summary>
+    <p>当社で管理し、自動更新設定で防ぎます。</p>
+  </details>
+</section>
+
+<section id="contact">
+  <h2>お気軽にご相談ください</h2>
+  <a href="#" class="cta-btn">お問い合わせ</a>
+</section>
+
+<footer>
+             <p>&copy; 株式会社ocomoji - デプロイ確認</p>
+</footer>
+</div>
+
+<script>
+// パスワード保護機能
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordOverlay = document.getElementById('passwordOverlay');
+    const mainContent = document.getElementById('mainContent');
+    const passwordInput = document.getElementById('passwordInput');
+    const submitButton = document.getElementById('submitPassword');
+    const errorMessage = document.getElementById('errorMessage');
+    
+    // パスワード（ここを変更してください）
+    const correctPassword = 'domaintest';
+    
+    // セッションストレージでログイン状態をチェック
+    if (sessionStorage.getItem('authenticated') === 'true') {
+        showContent();
+        return;
+    }
+    
+    // パスワード送信処理
+    function checkPassword() {
+        const enteredPassword = passwordInput.value;
+        
+        if (enteredPassword === correctPassword) {
+            sessionStorage.setItem('authenticated', 'true');
+            showContent();
+        } else {
+            errorMessage.textContent = 'パスワードが正しくありません。';
+            passwordInput.value = '';
+            passwordInput.focus();
+        }
+    }
+    
+    // コンテンツ表示
+    function showContent() {
+        passwordOverlay.style.display = 'none';
+        mainContent.style.display = 'block';
+    }
+    
+    // イベントリスナー
+    submitButton.addEventListener('click', checkPassword);
+    passwordInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            checkPassword();
+        }
+    });
+    
+    // 初期フォーカス
+    passwordInput.focus();
+});
+</script>
+
+</body>
+</html>
